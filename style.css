@@ -1,0 +1,139 @@
+/* --- カラーパレットと基本設定 --- */
+:root {
+    --bg-color: #121212;       /* 全体の背景色（深い黒） */
+    --card-bg-color: #1e1e1e;  /* カードの背景色 */
+    --text-main: #e0e0e0;      /* メインの文字色 */
+    --text-muted: #a0a0a0;     /* 説明文の文字色 */
+    --accent-color: #00d2ff;   /* ネオンブルーのアクセント */
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    /* もしGoogle Fontsが読み込まれていればTekoを優先 */
+    font-family: 'Teko', sans-serif; 
+    letter-spacing: 0.03em;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+}
+
+/* --- ヘッダー --- */
+header {
+    background: linear-gradient(to bottom, #000000, var(--bg-color));
+    text-align: center;
+    padding: 3rem 1rem;
+    border-bottom: 2px solid #333;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(0, 210, 255, 0.6);
+}
+
+header p {
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* --- メインレイアウト --- */
+main {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+}
+
+/* グリッドレイアウト：PCで3列、スマホで1列に自動調整 */
+.game-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+/* --- カードのデザイン --- */
+.game-card {
+    background-color: var(--card-bg-color);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #333;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative;
+}
+
+/* リンクの基本設定（下線を消す） */
+.game-card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
+/* ホバー時の動き */
+.game-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+    box-shadow: 0 5px 20px rgba(0, 210, 255, 0.2);
+}
+
+/* --- 画像エリア --- */
+.card-image {
+    height: 200px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    background-size: cover;
+    background-position: center;
+}
+
+/* もしimgタグを使う場合の画像設定 */
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- 各ゲームのイメージ背景色（画像がない時用） --- */
+.genshin-img { background: linear-gradient(135deg, #4facfe, #00f2fe); } /* 青空 */
+.zzz-img     { background: linear-gradient(135deg, #232526, #ff7e00); } /* 黒×オレンジ */
+.bio-img     { background: linear-gradient(135deg, #3a0000, #000000); } /* ダークレッド */
+.fn-img      { background: linear-gradient(135deg, #8E2DE2, #4A00E0); } /* 紫 */
+.gta-img     { background: linear-gradient(135deg, #134E5E, #71B280); } /* ドル札グリーン */
+
+
+/* --- テキストエリア --- */
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h2 {
+    margin: 0 0 0.8rem 0;
+    font-size: 1.4rem;
+    color: var(--accent-color);
+}
+
+.description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* --- フッター --- */
+footer {
+    text-align: center;
+    padding: 3rem;
+    font-size: 0.8rem;
+    color: #555;
+    background-color: #0a0a0a;
+    border-top: 1px solid #222;
+    margin-top: 4rem;
+}

@@ -1,139 +1,237 @@
-/* --- カラーパレットと基本設定 --- */
+/* =========================================
+   KANEMAL GAME COLLECTION - PREMIUM UI
+========================================= */
+
 :root {
-    --bg-color: #121212;       /* 全体の背景色（深い黒） */
-    --card-bg-color: #1e1e1e;  /* カードの背景色 */
-    --text-main: #e0e0e0;      /* メインの文字色 */
-    --text-muted: #a0a0a0;     /* 説明文の文字色 */
-    --accent-color: #00d2ff;   /* ネオンブルーのアクセント */
+    /* ベースカラー */
+    --bg-color: #0d0d0f;        /* より深く高級感のある黒 */
+    --card-bg-color: #161618;   /* 背景より少しだけ浮き出る黒 */
+    --text-main: #f5f5f7;       /* 眩しすぎない白 */
+    --text-muted: #949499;      /* 上品なグレー */
+    
+    /* 各ゲームのテーマアクセント (光彩用) */
+    --genshin-glow: rgba(0, 242, 254, 0.4);
+    --hsr-glow: rgba(255, 255, 255, 0.3);
+    --zzz-glow: rgba(255, 159, 0, 0.4);
+    --bio-glow: rgba(255, 51, 51, 0.4);
+    --fn-glow: rgba(142, 45, 226, 0.4);
+    --gta-glow: rgba(113, 178, 128, 0.4);
+    --phasma-glow: rgba(255, 255, 255, 0.2);
+    --gt-glow: rgba(52, 152, 219, 0.4);
+    --wrc-glow: rgba(243, 156, 18, 0.4);
 }
 
 body {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    /* もしGoogle Fontsが読み込まれていればTekoを優先 */
-    font-family: 'Teko', sans-serif; 
-    letter-spacing: 0.03em;
-    margin: 0;
-    padding: 0;
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
     background-color: var(--bg-color);
     color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* タイトル・ロゴ系にはインパクトのあるTekoを使用 */
+h1, h2, .card-image span {
+    font-family: 'Teko', sans-serif;
+    letter-spacing: 0.05em;
 }
 
 /* --- ヘッダー --- */
 header {
-    background: linear-gradient(to bottom, #000000, var(--bg-color));
+    position: relative;
+    padding: 5rem 1rem 4rem;
     text-align: center;
-    padding: 3rem 1rem;
-    border-bottom: 2px solid #333;
+    background: radial-gradient(circle at top, #1f1f23 0%, var(--bg-color) 70%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 header h1 {
     margin: 0;
-    font-size: 3rem;
-    color: var(--accent-color);
-    text-transform: uppercase;
-    text-shadow: 0 0 15px rgba(0, 210, 255, 0.6);
+    font-size: 4rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #fff, #a0a0a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
 }
 
 header p {
     color: var(--text-muted);
     margin-top: 0.5rem;
     font-size: 1.1rem;
+    font-weight: 500;
 }
 
 /* --- メインレイアウト --- */
 main {
     max-width: 1200px;
-    margin: 3rem auto;
+    margin: 4rem auto;
     padding: 0 1.5rem;
 }
 
-/* グリッドレイアウト：PCで3列、スマホで1列に自動調整 */
 .game-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2rem;
+    gap: 2.5rem;
 }
 
-/* --- カードのデザイン --- */
+/* --- カードの基本デザイン --- */
 .game-card {
     background-color: var(--card-bg-color);
-    border-radius: 8px;
+    border-radius: 16px; 
     overflow: hidden;
-    border: 1px solid #333;
-    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                border-color 0.4s ease;
     position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
-/* リンクの基本設定（下線を消す） */
 .game-card a {
     text-decoration: none;
     color: inherit;
-    display: block;
+    display: flex;
+    flex-direction: column;
     height: 100%;
 }
 
-/* ホバー時の動き */
 .game-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent-color);
-    box-shadow: 0 5px 20px rgba(0, 210, 255, 0.2);
+    transform: translateY(-8px);
 }
 
-/* --- 画像エリア --- */
+/* --- 画像エリア（共通） --- */
 .card-image {
-    height: 200px;
+    height: 220px;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
+    overflow: hidden; 
+}
+
+/* ホバー時に画像エリア全体を少しズームさせる */
+.card-image::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+.game-card:hover .card-image::before {
+    transform: scale(1.08);
+}
+
+.card-image span {
+    position: relative;
+    z-index: 2;
     color: white;
-    font-weight: bold;
-    font-size: 1.5rem;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-    background-size: cover;
-    background-position: center;
+    font-size: 2rem;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+    transition: transform 0.4s ease;
 }
 
-/* もしimgタグを使う場合の画像設定 */
-.card-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+/* 画像エリアの下部に黒いグラデーションを敷く */
+.card-image::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40%;
+    background: linear-gradient(to top, var(--card-bg-color), transparent);
+    z-index: 1;
 }
 
-/* --- 各ゲームのイメージ背景色（画像がない時用） --- */
-.genshin-img { background: linear-gradient(135deg, #4facfe, #00f2fe); } /* 青空 */
-.zzz-img     { background: linear-gradient(135deg, #232526, #ff7e00); } /* 黒×オレンジ */
-.bio-img     { background: linear-gradient(135deg, #3a0000, #000000); } /* ダークレッド */
-.fn-img      { background: linear-gradient(135deg, #8E2DE2, #4A00E0); } /* 紫 */
-.gta-img     { background: linear-gradient(135deg, #134E5E, #71B280); } /* ドル札グリーン */
+/* --- 各ゲームのイメージグラデーション（画像がない場合のベース） --- */
+.genshin-img::before { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+.hsr-img::before { background: radial-gradient(circle at top right, #1a2a44, #0a0e17, #000); }
+.zzz-img::before { background: linear-gradient(135deg, #232526, #ff7e00); }
+.bio-img::before { background: linear-gradient(135deg, #4a0000, #110000); }
+.fn-img::before { background: linear-gradient(135deg, #8E2DE2, #4A00E0); }
+.gta-img::before { background: linear-gradient(135deg, #0f2027, #203a43, #71B280); }
+.phasma-img::before { background: #030303; }
+.gt-img::before { background: linear-gradient(135deg, #141e30, #243b55); }
+.wrc-img::before { background: linear-gradient(135deg, #ba4a00, #2c3e50); }
 
+/* スターレイルの星屑エフェクト */
+.hsr-img span { z-index: 3; }
+.hsr-img::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+    background-size: 550px 550px, 350px 350px, 250px 250px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+    opacity: 0.4;
+    z-index: 1; 
+}
+
+/* --- ホバー時の個別の光彩エフェクト --- */
+.genshin-card:hover { border-color: rgba(0, 242, 254, 0.5); box-shadow: 0 10px 40px var(--genshin-glow); }
+.hsr-card:hover { border-color: rgba(255, 255, 255, 0.3); box-shadow: 0 10px 40px var(--hsr-glow); }
+.zzz-card:hover { border-color: rgba(255, 126, 0, 0.5); box-shadow: 0 10px 40px var(--zzz-glow); }
+.bio-card:hover { border-color: rgba(255, 51, 51, 0.5); box-shadow: 0 10px 40px var(--bio-glow); }
+.fn-card:hover { border-color: rgba(142, 45, 226, 0.5); box-shadow: 0 10px 40px var(--fn-glow); }
+.gta-card:hover { border-color: rgba(113, 178, 128, 0.5); box-shadow: 0 10px 40px var(--gta-glow); }
+.phasma-card:hover { border-color: rgba(255, 255, 255, 0.2); box-shadow: 0 10px 40px var(--phasma-glow); }
+.gt-card:hover { border-color: rgba(52, 152, 219, 0.5); box-shadow: 0 10px 40px var(--gt-glow); }
+.wrc-card:hover { border-color: rgba(243, 156, 18, 0.5); box-shadow: 0 10px 40px var(--wrc-glow); }
 
 /* --- テキストエリア --- */
 .card-content {
-    padding: 1.5rem;
+    padding: 2rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .card-content h2 {
-    margin: 0 0 0.8rem 0;
-    font-size: 1.4rem;
-    color: var(--accent-color);
+    margin: 0 0 1rem 0;
+    font-size: 1.8rem;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
 }
 
 .description {
     font-size: 0.95rem;
-    line-height: 1.7;
     color: var(--text-muted);
     margin: 0;
+    flex-grow: 1;
 }
 
 /* --- フッター --- */
 footer {
     text-align: center;
     padding: 3rem;
-    font-size: 0.8rem;
-    color: #555;
-    background-color: #0a0a0a;
-    border-top: 1px solid #222;
-    margin-top: 4rem;
+    font-size: 0.85rem;
+    color: #666;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 6rem;
+}
+
+/* =========================================
+   ホバー時の背景没入エフェクト
+========================================= */
+#page-bg-layer {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    z-index: -1; /* 一番後ろ（黒背景のすぐ上）に配置 */
+    background-size: cover;
+    background-position: center;
+    opacity: 0; /* 最初は完全に透明（元の黒背景が見える状態） */
+    transition: opacity 0.5s ease; /* 0.5秒かけてフワッと切り替わる */
+    pointer-events: none; /* マウス操作の邪魔にならないようにする */
+    
+    /* 背景画像をぼかして暗くし、手前のカードを主役にする */
+    filter: blur(15px) brightness(0.3); 
+    transform: scale(1.1); /* ぼかしの端っこが白くならないように少し拡大 */
 }

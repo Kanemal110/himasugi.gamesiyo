@@ -4,85 +4,112 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KANEMAL GAME COLLECTION</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Teko:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
 </head>
-<body>
+<body id="body">
+
+    <div id="page-bg-layer"></div>
 
     <header>
-        <h1>Kanemal GAME COLLECTION</h1>
-        <p>わしのゲームじゃい！！</p>
+        <div class="header-content">
+            <h1>Kanemal GAME COLLECTION</h1>
+            <p>わしのゲームじゃい！！</p>
+        </div>
     </header>
 
     <main>
-        <div class="game-container">
+        <div id="game-container" class="game-container">
             
-            <article class="game-card">
+            <article class="game-card genshin-card" data-image="images/genshin-bg.jpg">
                 <a href="https://genshin.hoyoverse.com/ja" target="_blank">
-                    <div class="card-image genshin-img">
-                        <span>Genshin Impact</span>
-                        </div>
+                    <div class="card-image genshin-img"><span>Genshin Impact</span></div>
                     <div class="card-content">
                         <h2>原神 (Genshin Impact)</h2>
-                        <p class="description">
-                            幻想世界「テイワット」を旅するオープンワールドRPG。7つの元素を駆使した戦略的なバトルと、どこまでも広がる美しいフィールドの冒険が君を待っている。
-                        </p>
+                        <p class="description">幻想世界「テイワット」を旅するオープンワールドRPG。7つの元素を駆使した戦略的なバトルと、どこまでも広がる美しいフィールドの冒険が君を待っている。</p>
                     </div>
                 </a>
             </article>
 
-            <article class="game-card">
+            <article class="game-card hsr-card" data-image="images/hsr-bg.jpg">
+                <a href="https://hsr.hoyoverse.com/ja-jp/home" target="_blank">
+                    <div class="card-image hsr-img"><span>Honkai: Star Rail</span></div>
+                    <div class="card-content">
+                        <h2>崩壊：スターレイル</h2>
+                        <p class="description">銀河を駆け巡るスペースファンタジーRPG。星穹列車に乗り込み、個性豊かな仲間たちと共に未知の星々を探索して、星核がもたらす災厄の謎に迫れ。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="game-card zzz-card" data-image="images/zzz-bg.jpg">
                 <a href="https://zenless.hoyoverse.com/ja-jp" target="_blank">
-                    <div class="card-image zzz-img">
-                        <span>Zenless Zone Zero</span>
-                        </div>
+                    <div class="card-image zzz-img"><span>Zenless Zone Zero</span></div>
                     <div class="card-content">
                         <h2>ゼンレスゾーンゼロ</h2>
-                        <p class="description">
-                            都市ファンタジー×ハイスピードアクション。スタイリッシュな映像美と爽快な打撃感。特殊な災害「ホロウ」に立ち向かうプロキシたちの物語。
-                        </p>
+                        <p class="description">都市ファンタジー×ハイスピードアクション。スタイリッシュな映像美と爽快な打撃感。特殊な災害「ホロウ」に立ち向かうプロキシたちの物語。</p>
                     </div>
                 </a>
             </article>
 
-            <article class="game-card">
+            <article class="game-card bio-card" data-image="images/bio-bg.jpg">
                 <a href="https://game.capcom.com/residentevil/ja/" target="_blank">
-                    <div class="card-image bio-img">
-                        <span>Resident Evil</span>
-                        </div>
+                    <div class="card-image bio-img"><span>Resident Evil</span></div>
                     <div class="card-content">
                         <h2>バイオハザード</h2>
-                        <p class="description">
-                            サバイバルホラーの金字塔。迫りくる恐怖、限られた物資、そして極限状態からの脱出。圧倒的な臨場感で描かれる恐怖体験に震えろ。
-                        </p>
+                        <p class="description">サバイバルホラーの金字塔。迫りくる恐怖、限られた物資、そして極限状態からの脱出。圧倒的な臨場感で描かれる恐怖体験に震えろ。</p>
                     </div>
                 </a>
             </article>
 
-            <article class="game-card">
+            <article class="game-card fn-card" data-image="images/fortnite-bg.jpg">
                 <a href="https://www.fortnite.com/" target="_blank">
-                    <div class="card-image fn-img">
-                        <span>Fortnite</span>
-                        </div>
+                    <div class="card-image fn-img"><span>Fortnite</span></div>
                     <div class="card-content">
                         <h2>Fortnite</h2>
-                        <p class="description">
-                            「建築」×「バトルロイヤル」。壁や階段を作り出し、戦場を自在に創造せよ。常に進化し続ける島で、100人の中の最後の1人「ビクロイ」を目指せ。
-                        </p>
+                        <p class="description">「建築」×「バトルロイヤル」。壁や階段を作り出し、戦場を自在に創造せよ。常に進化し続ける島で、100人の中の最後の1人「ビクロイ」を目指せ。</p>
                     </div>
                 </a>
             </article>
 
-            <article class="game-card">
+            <article class="game-card gta-card" data-image="images/gta-bg.jpg">
                 <a href="https://www.rockstargames.com/jp/gta-online" target="_blank">
-                    <div class="card-image gta-img">
-                        <span>GTA Online</span>
-                        </div>
+                    <div class="card-image gta-img"><span>GTA Online</span></div>
                     <div class="card-content">
                         <h2>GTA Online</h2>
-                        <p class="description">
-                            ロスサントスの街で究極の自由を。強盗ミッション、レース、ビジネス経営まで。何でもありのオープンワールドで、裏社会の頂点へ登り詰めろ。
-                        </p>
+                        <p class="description">ロスサントスの街で究極の自由を。強盗ミッション、レース、ビジネス経営まで。何でもありのオープンワールドで、裏社会の頂点へ登り詰めろ。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="game-card phasma-card" data-image="images/black.jpg">
+                <a href="https://kineticgames.co.uk/phasmophobia" target="_blank">
+                    <div class="card-image phasma-img"><span>Phasmophobia</span></div>
+                    <div class="card-content">
+                        <h2>Phasmophobia</h2>
+                        <p class="description">最大4人で協力し、幽霊の正体を特定するサイコロジカルホラー。様々なゴーストハント用のアイテムを駆使し、超常現象の証拠を集めて生還せよ。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="game-card gt-card" data-image="images/gt-bg.jpg">
+                <a href="https://www.gran-turismo.com/jp/" target="_blank">
+                    <div class="card-image gt-img"><span>Gran Turismo</span></div>
+                    <div class="card-content">
+                        <h2>グランツーリスモ</h2>
+                        <p class="description">圧倒的なリアリティを誇るドライビングシミュレーター。実在する名車を操り、世界中のサーキットで最速を目指せ。車への愛と情熱がここにある。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="game-card wrc-card" data-image="images/wrc-bg.jpg">
+                <a href="https://www.ea.com/ja-jp/games/ea-sports-wrc/wrc" target="_blank">
+                    <div class="card-image wrc-img"><span>WRC</span></div>
+                    <div class="card-content">
+                        <h2>WRC</h2>
+                        <p class="description">世界最高峰のラリーレースを体験せよ。雪道、グラベル、ターマック…過酷な環境下でマシンをコントロールし、限界のタイムアタックに挑め。</p>
                     </div>
                 </a>
             </article>
